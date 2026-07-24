@@ -3,17 +3,23 @@ import Navbar from './components/Navbar';
 import BannerDashboard from './components/BannerDashboard';
 import TimelineNav from './components/TimelineNav';
 import DailyCard from './components/DailyCard';
+import CustomTasksSection from './components/CustomTasksSection';
 import DueDateModal from './components/DueDateModal';
 import ToolkitModal from './components/ToolkitModal';
 import SearchModal from './components/SearchModal';
 import { getDailyAdvice, WEEK_INFO } from './data/pregnancyData';
+import { setCookie, getCookie } from './utils/cookieUtils';
 import { Bookmark, Sparkles, HeartHandshake } from 'lucide-react';
 
 export default function App() {
-  // 1. Due Date State (Defaults to 6 months in future)
+  // 1. Due Date State (Persisted in browser Cookie & localStorage)
   const [dueDate, setDueDate] = useState(() => {
-    const saved = localStorage.getItem('dadapp_due_date');
-    if (saved) return saved;
+    const cookieDate = getCookie('dadapp_due_date');
+    if (cookieDate) return cookieDate;
+    const localSaved = localStorage.getItem('dadapp_due_date');
+    if (localSaved) return localSaved;
+
+    // Default: 180 days in future
     const defaultTarget = new Date();
     defaultTarget.setDate(defaultTarget.getDate() + 180);
     return defaultTarget.toISOString().split('T')[0];
@@ -48,7 +54,25 @@ export default function App() {
   const [selectedWeek, setSelectedWeek] = useState(stats.currentWeek);
   const [trimesterFilter, setTrimesterFilter] = useState(0);
 
-  // Persistence States
+  // 2. Custom Tasks State (Persisted in browser Cookies)
+  const [customTasks, setCustomTasks] = useState(() => {
+    const cookieTasks = getCookie('dadapp_custom_tasks');
+    if (cookieTasks) return cookieTasks;
+    const savedLocal = localStorage.getItem('dadapp_custom_tasks');
+    return savedLocal ? JSON.parse(savedLocal) : [
+      { id: 'def_1', title: 'Take morning vitamins / medication', timeOfDay: 'Morning', createdAt: new Date().toISOString() },
+      { id: 'def_2', title: 'Take evening medication X', timeOfDay: 'Night', createdAt: new Date().toISOString() }
+    ];
+  });
+
+  const [completedCustomTasks, setCompletedCustomTasks] = useState(() => {
+    const cookieCompleted = getCookie('dadapp_custom_completed');
+    if (cookieCompleted) return cookieCompleted;
+    const savedLocal = localStorage.getItem('dadapp_custom_completed');
+    return savedLocal ? JSON.parse(savedLocal) : {};
+  });
+
+  // Built-in daily task completion & bookmarks (local state)
   const [completedTasks, setCompletedTasks] = useState(() => {
     const saved = localStorage.getItem('dadapp_tasks');
     return saved ? JSON.parse(saved) : {};
@@ -72,11 +96,24 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Sync to local storage
+  // Sync Due Date to Cookie & LocalStorage
   useEffect(() => {
+    setCookie('dadapp_due_date', dueDate, 365);
     localStorage.setItem('dadapp_due_date', dueDate);
   }, [dueDate]);
 
+  // Sync Custom Tasks to Cookies
+  useEffect(() => {
+    setCookie('dadapp_custom_tasks', customTasks, 365);
+    localStorage.setItem('dadapp_custom_tasks', JSON.stringify(customTasks));
+  }, [customTasks]);
+
+  useEffect(() => {
+    setCookie('dadapp_custom_completed', completedCustomTasks, 365);
+    localStorage.setItem('dadapp_custom_completed', JSON.stringify(completedCustomTasks));
+  }, [completedCustomTasks]);
+
+  // Sync Built-in tasks & bookmarks
   useEffect(() => {
     localStorage.setItem('dadapp_tasks', JSON.stringify(completedTasks));
   }, [completedTasks]);
@@ -100,10 +137,11 @@ export default function App() {
   // Due Date save handler
   const handleSaveDueDate = (newDate) => {
     setDueDate(newDate);
+    setCookie('dadapp_due_date', newDate, 365);
     const newStats = calculateGestationalStats(newDate);
     setSelectedDay(newStats.currentDay);
     setSelectedWeek(newStats.currentWeek);
-    showToast('📅 Due date updated successfully!');
+    showToast('📅 Due date saved to browser cookies!');
   };
 
   // Day selection handlers
@@ -140,6 +178,24 @@ export default function App() {
     setToolkitChecked((prev) => ({
       ...prev,
       [itemId]: !prev[itemId]
+    }));
+  };
+
+  // Custom Tasks handlers
+  const handleAddCustomTask = (newTask) => {
+    setCustomTasks((prev) => [...prev, newTask]);
+  };
+
+  const handleRemoveCustomTask = (taskId) => {
+    setCustomTasks((prev) => prev.filter((t) => t.id !== taskId));
+    showToast('Task removed from cookies');
+  };
+
+  const handleToggleCustomTask = (taskId, isCompleted) => {
+    const taskKey = `${selectedDay}_${taskId}`;
+    setCompletedCustomTasks((prev) => ({
+      ...prev,
+      [taskKey]: isCompleted
     }));
   };
 
@@ -241,17 +297,30 @@ export default function App() {
           )}
         </div>
       ) : (
-        /* Daily Advice 3-Paragraph Card View */
-        <DailyCard
-          advice={currentAdvice}
-          isTaskCompleted={!!completedTasks[selectedDay]}
-          onToggleTask={handleToggleTask}
-          isBookmarked={bookmarks.includes(selectedDay)}
-          onToggleBookmark={handleToggleBookmark}
-          onNextDay={() => handleSelectDay(selectedDay + 1)}
-          onPrevDay={() => handleSelectDay(selectedDay - 1)}
-          onShowToast={showToast}
-        />
+        <>
+          {/* Daily Advice 3-Paragraph Card View */}
+          <DailyCard
+            advice={currentAdvice}
+            isTaskCompleted={!!completedTasks[selectedDay]}
+            onToggleTask={handleToggleTask}
+            isBookmarked={bookmarks.includes(selectedDay)}
+            onToggleBookmark={handleToggleBookmark}
+            onNextDay={() => handleSelectDay(selectedDay + 1)}
+            onPrevDay={() => handleSelectDay(selectedDay - 1)}
+            onShowToast={showToast}
+          />
+
+          {/* Custom Tasks Section (Medication, morning/night custom items) */}
+          <CustomTasksSection
+            selectedDay={selectedDay}
+            customTasks={customTasks}
+            onAddCustomTask={handleAddCustomTask}
+            onRemoveCustomTask={handleRemoveCustomTask}
+            completedCustomTasks={completedCustomTasks}
+            onToggleCustomTask={handleToggleCustomTask}
+            onShowToast={showToast}
+          />
+        </>
       )}
 
       {/* Modals */}
@@ -277,7 +346,7 @@ export default function App() {
 
       {/* Footer */}
       <footer style={{ textAlign: 'center', color: 'var(--text-dim)', fontSize: '0.82rem', marginTop: '40px', borderTop: '1px solid var(--border-subtle)', paddingTop: '20px' }}>
-        New Dad Daily Guide • Built with care for expecting fathers • All data stored locally in your browser.
+        New Dad Daily Guide • Built with care for expecting fathers • Due date & custom tasks stored in browser cookies.
       </footer>
     </div>
   );
