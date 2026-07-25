@@ -46,17 +46,17 @@ export default function DailyCard({
 
   return (
     <div style={{ marginBottom: '32px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: '800' }}>
+      <div className="daily-card-header">
+        <div className="daily-card-title-group">
+          <h2 className="daily-card-title">
             Day {advice.day} Daily Advice
           </h2>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            Week {advice.week} · {advice.weekInfo.sizeEmoji} {advice.weekInfo.size}
+          <span className="daily-card-subinfo">
+            Week {advice.week} · {advice.weekInfo?.sizeEmoji} {advice.weekInfo?.size}
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="daily-card-actions">
           <button
             className="btn-icon"
             onClick={() => onToggleBookmark(advice.day)}

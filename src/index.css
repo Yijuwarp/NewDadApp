@@ -77,10 +77,7 @@ body {
 
 /* Header & Navbar */
 .app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
+  padding: 16px 20px;
   background: var(--bg-card);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -90,10 +87,19 @@ body {
   box-shadow: var(--shadow-card);
 }
 
+.header-main-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
 .brand-logo {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-icon-wrapper {
@@ -105,20 +111,22 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  flex-shrink: 0;
 }
 
 .brand-title {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  line-height: 1.2;
 }
 
 .brand-subtitle {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--accent-gold);
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -129,27 +137,57 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-icon-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .due-date-badge {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 6px;
+  padding: 8px 14px;
   background: rgba(99, 102, 241, 0.12);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: 30px;
   color: #c7d2fe;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .due-date-badge:hover {
   background: rgba(99, 102, 241, 0.22);
   border-color: rgba(99, 102, 241, 0.6);
   transform: translateY(-1px);
+}
+
+.due-date-stats {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin-left: 2px;
+}
+
+.bookmark-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-amber);
+  color: #000;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-icon {
@@ -164,6 +202,7 @@ body {
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
 .btn-icon:hover {
@@ -752,4 +791,245 @@ body {
 @keyframes slideUp {
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* Additional Layout Helper Classes */
+.banner-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jump-today-btn {
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.banner-week-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.daily-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.daily-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.daily-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.daily-card-subinfo {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.daily-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.task-input-field {
+  flex: 1 1 240px;
+}
+
+.task-select-field {
+  width: 130px;
+  cursor: pointer;
+}
+
+.task-add-btn {
+  white-space: nowrap;
+}
+
+.days-in-week-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.days-in-week-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.days-in-week-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Comprehensive Responsive Adjustments for Mobile & Android */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 12px 12px 60px;
+  }
+
+  .app-header {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .header-main-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.7rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .due-date-badge {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .due-date-badge span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .due-date-stats {
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+
+  .header-icon-buttons {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .banner-card {
+    padding: 18px;
+  }
+
+  .banner-title {
+    font-size: 1.4rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .banner-week-sub {
+    font-size: 0.92rem;
+  }
+
+  .size-card {
+    padding: 18px;
+  }
+
+  .timeline-nav-wrapper {
+    padding: 14px;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .trimester-tabs {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-content {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .toast-notice {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-task-form {
+    flex-direction: column;
+  }
+
+  .task-input-field,
+  .task-select-field,
+  .task-add-btn {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  .daily-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .daily-card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

@@ -92,31 +92,32 @@ export default function TimelineNav({
       </div>
 
       {/* Day Selector within Week */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', paddingTop: '10px', borderTop: '1px dashed var(--border-subtle)' }}>
-        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: '600', marginRight: '6px' }}>
+      <div className="days-in-week-row">
+        <span className="days-in-week-label">
           Select Day in Week {selectedWeek}:
         </span>
-        {daysInSelectedWeek.map((dayNum) => {
-          const isSelected = selectedDay === dayNum;
-          const isToday = currentDay === dayNum;
-          const dayIndexInWeek = ((dayNum - 1) % 7) + 1;
+        <div className="days-in-week-btns">
+          {daysInSelectedWeek.map((dayNum) => {
+            const isSelected = selectedDay === dayNum;
+            const isToday = currentDay === dayNum;
 
-          return (
-            <button
-              key={dayNum}
-              onClick={() => onSelectDay(dayNum)}
-              className={`tab-btn ${isSelected ? 'active' : ''}`}
-              style={{
-                borderRadius: '20px',
-                padding: '6px 14px',
-                borderColor: isToday ? 'var(--accent-gold)' : isSelected ? 'var(--accent-indigo)' : 'var(--border-subtle)',
-                fontWeight: isToday || isSelected ? '700' : '500'
-              }}
-            >
-              Day {dayNum} {isToday && '📍 (Today)'}
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={dayNum}
+                onClick={() => onSelectDay(dayNum)}
+                className={`tab-btn ${isSelected ? 'active' : ''}`}
+                style={{
+                  borderRadius: '20px',
+                  padding: '6px 12px',
+                  borderColor: isToday ? 'var(--accent-gold)' : isSelected ? 'var(--accent-indigo)' : 'var(--border-subtle)',
+                  fontWeight: isToday || isSelected ? '700' : '500'
+                }}
+              >
+                Day {dayNum} {isToday && '📍'}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

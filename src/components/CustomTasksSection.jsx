@@ -81,21 +81,19 @@ export default function CustomTasksSection({
       </div>
 
       {/* Add Task Form */}
-      <form onSubmit={handleAddTask} style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+      <form onSubmit={handleAddTask} className="custom-task-form">
         <input
           type="text"
-          className="form-input"
-          placeholder="Add custom task (e.g. Take medication X in morning, take prenatal vitamins)..."
+          className="form-input task-input-field"
+          placeholder="Add task (e.g. Take medication X, prenatal vitamins)..."
           value={taskText}
           onChange={(e) => setTaskText(e.target.value)}
-          style={{ flex: '1 1 280px' }}
         />
 
         <select
-          className="form-input"
+          className="form-input task-select-field"
           value={timeCategory}
           onChange={(e) => setTimeCategory(e.target.value)}
-          style={{ width: '130px', cursor: 'pointer' }}
         >
           <option value="Morning">☀️ Morning</option>
           <option value="Afternoon">🌤️ Afternoon</option>
@@ -103,7 +101,7 @@ export default function CustomTasksSection({
           <option value="Anytime">⏰ Anytime</option>
         </select>
 
-        <button type="submit" className="btn-primary" style={{ whiteSpace: 'nowrap' }}>
+        <button type="submit" className="btn-primary task-add-btn">
           <Plus size={16} /> Add Task
         </button>
       </form>

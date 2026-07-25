@@ -56,7 +56,10 @@ export function getDailyAdvice(dayNumber) {
     day: record.day,
     week: record.week,
     dayInWeek: record.dayOfWeek,
-    weekInfo: weekMeta,
+    weekInfo: {
+      ...weekMeta,
+      week: record.week
+    },
     whatIsGoingOn: record.whatIsGoingOn,
     whatShouldYouDo: record.whatShouldYouDo,
     niceThingToDo: record.niceThingToDo

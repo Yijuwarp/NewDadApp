@@ -18,19 +18,20 @@ export default function BannerDashboard({
     ? 't2-pill'
     : 't3-pill';
 
+  const displayWeek = weekMeta?.week || Math.min(40, Math.ceil(selectedDay / 7));
+
   return (
     <section className="hero-banner">
       <div className="banner-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <div className="banner-card-top-row">
           <div className={`trimester-pill ${trimesterClass}`}>
-            <Sparkles size={12} /> Trimester {weekMeta.trimester} • Week {weekMeta.week}
+            <Sparkles size={12} /> Trimester {weekMeta.trimester} • Week {displayWeek}
           </div>
 
           {!isSelectedToday && (
             <button
               onClick={onJumpToToday}
-              className="tab-btn"
-              style={{ background: 'rgba(251, 191, 36, 0.15)', borderColor: 'rgba(251, 191, 36, 0.4)', color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}
+              className="tab-btn jump-today-btn"
             >
               <Navigation size={12} /> Jump to Today (Day {currentDay})
             </button>
@@ -38,9 +39,9 @@ export default function BannerDashboard({
         </div>
 
         <h1 className="banner-title">
-          Day {selectedDay} of 280
-          <span style={{ fontSize: '1.1rem', color: 'var(--text-muted)', fontWeight: '400', marginLeft: '10px' }}>
-            (Week {weekMeta.week}, Day {((selectedDay - 1) % 7) + 1})
+          <span>Day {selectedDay} of 280</span>
+          <span className="banner-week-sub">
+            (Week {displayWeek}, Day {((selectedDay - 1) % 7) + 1})
           </span>
         </h1>
 
