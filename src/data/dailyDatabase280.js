@@ -4,13 +4,13 @@
 const WEEKLY_METRICS = {
   1: { size: "Microscopic Cell", emoji: "🌱", cm: 0.1, grams: 0.01, text: "Poppy Seed size" },
   2: { size: "Sesame Seed", emoji: "✨", cm: 0.2, grams: 0.02, text: "Sesame Seed size" },
-  3: { size: "Vanilla Bean Seed", emoji: "💧", cm: 0.3, grams: 0.05, text: "Vanilla Bean Seed size" },
+  3: { size: "Strawberry Seed", emoji: "🍓", cm: 0.3, grams: 0.05, text: "Strawberry seed size" },
   4: { size: "Poppy Seed", emoji: "🫐", cm: 0.4, grams: 0.1, text: "Poppy seed (~1mm)" },
   5: { size: "Apple Seed", emoji: "🍎", cm: 0.6, grams: 0.2, text: "Apple seed (~2mm)" },
   6: { size: "Sweet Pea", emoji: "🫛", cm: 0.8, grams: 0.4, text: "Sweet pea (~5mm)" },
   7: { size: "Blueberry", emoji: "🫐", cm: 1.2, grams: 0.8, text: "Blueberry (~1cm)" },
   8: { size: "Raspberry", emoji: "🍇", cm: 1.6, grams: 1.5, text: "Raspberry (~1.6cm)" },
-  9: { size: "Green Olive", emoji: "🫒", cm: 2.3, grams: 2.0, text: "Green olive (~2.3cm)" },
+  9: { size: "Cherry", emoji: "🍒", cm: 2.3, grams: 2.0, text: "Cherry (~2.3cm)" },
   10: { size: "Strawberry", emoji: "🍓", cm: 3.1, grams: 4.0, text: "Strawberry (~3.1cm)" },
   11: { size: "Lime", emoji: "🍋", cm: 4.1, grams: 7.0, text: "Lime (~4.1cm)" },
   12: { size: "Plum", emoji: "🍑", cm: 5.4, grams: 14.0, text: "Plum (~5.4cm)" },
@@ -18,29 +18,29 @@ const WEEKLY_METRICS = {
   14: { size: "Nectarine", emoji: "🍊", cm: 8.7, grams: 43.0, text: "Nectarine (~8.7cm)" },
   15: { size: "Apple", emoji: "🍎", cm: 10.1, grams: 70.0, text: "Extra red apple (~10cm)" },
   16: { size: "Avocado", emoji: "🥑", cm: 11.6, grams: 100.0, text: "Avocado (~11.6cm)" },
-  17: { size: "Pomegranate", emoji: "🧶", cm: 13.0, grams: 140.0, text: "Pomegranate (~13cm)" },
-  18: { size: "Artichoke", emoji: "🥬", cm: 14.2, grams: 190.0, text: "Artichoke (~14.2cm)" },
+  17: { size: "Pear", emoji: "🍐", cm: 13.0, grams: 140.0, text: "Pear (~13cm)" },
+  18: { size: "Orange", emoji: "🍊", cm: 14.2, grams: 190.0, text: "Orange (~190g)" },
   19: { size: "Mango", emoji: "🥭", cm: 15.3, grams: 240.0, text: "Mango (~15.3cm)" },
   20: { size: "Banana", emoji: "🍌", cm: 25.6, grams: 300.0, text: "Banana (~25.6cm)" },
-  21: { size: "Carrot", emoji: "🥕", cm: 26.7, grams: 360.0, text: "Large carrot (~26.7cm)" },
+  21: { size: "Grapefruit", emoji: "🍊", cm: 26.7, grams: 360.0, text: "Grapefruit (~360g)" },
   22: { size: "Papaya", emoji: "🍈", cm: 27.8, grams: 430.0, text: "Papaya (~27.8cm)" },
-  23: { size: "Eggplant", emoji: "🍆", cm: 28.9, grams: 500.0, text: "Eggplant (~28.9cm)" },
-  24: { size: "Ear of Corn", emoji: "🌽", cm: 30.0, grams: 600.0, text: "Ear of corn (~30cm)" },
-  25: { size: "Rutabaga", emoji: "🥔", cm: 34.6, grams: 660.0, text: "Rutabaga (~34.6cm)" },
-  26: { size: "Zucchini", emoji: "🥒", cm: 35.6, grams: 760.0, text: "Zucchini (~35.6cm)" },
-  27: { size: "Cauliflower", emoji: "🥦", cm: 36.6, grams: 875.0, text: "Cauliflower (~36.6cm)" },
-  28: { size: "Large Eggplant", emoji: "🍆", cm: 37.6, grams: 1000.0, text: "Large eggplant (~1kg)" },
-  29: { size: "Butternut Squash", emoji: "🫛", cm: 38.6, grams: 1150.0, text: "Butternut squash (~1.15kg)" },
-  30: { size: "Cabbage", emoji: "🥬", cm: 39.9, grams: 1300.0, text: "Large cabbage (~1.3kg)" },
+  23: { size: "Bunch of Grapes", emoji: "🍇", cm: 28.9, grams: 500.0, text: "Bunch of Grapes (~500g)" },
+  24: { size: "Small Coconut", emoji: "🥥", cm: 30.0, grams: 600.0, text: "Small Coconut (~600g)" },
+  25: { size: "Bunch of Bananas", emoji: "🍌", cm: 34.6, grams: 660.0, text: "Bunch of Bananas (~660g)" },
+  26: { size: "Small Melon", emoji: "🍈", cm: 35.6, grams: 760.0, text: "Small Melon (~760g)" },
+  27: { size: "Small Pineapple", emoji: "🍍", cm: 36.6, grams: 875.0, text: "Small Pineapple (~875g)" },
+  28: { size: "Large Papaya", emoji: "🍈", cm: 37.6, grams: 1000.0, text: "Large Papaya (~1kg)" },
+  29: { size: "Medium Melon", emoji: "🍈", cm: 38.6, grams: 1150.0, text: "Medium Melon (~1.15kg)" },
+  30: { size: "Medium Pineapple", emoji: "🍍", cm: 39.9, grams: 1300.0, text: "Medium Pineapple (~1.3kg)" },
   31: { size: "Coconut", emoji: "🥥", cm: 41.1, grams: 1500.0, text: "Coconut (~1.5kg)" },
-  32: { size: "Jicama", emoji: "🥔", cm: 42.4, grams: 1700.0, text: "Jicama (~1.7kg)" },
-  33: { size: "Pineapple", emoji: "🍍", cm: 43.7, grams: 1900.0, text: "Pineapple (~1.9kg)" },
+  32: { size: "Large Melon", emoji: "🍈", cm: 42.4, grams: 1700.0, text: "Large Melon (~1.7kg)" },
+  33: { size: "Large Pineapple", emoji: "🍍", cm: 43.7, grams: 1900.0, text: "Large Pineapple (~1.9kg)" },
   34: { size: "Cantaloupe", emoji: "🍈", cm: 45.0, grams: 2100.0, text: "Cantaloupe (~2.1kg)" },
   35: { size: "Honeydew Melon", emoji: "🍈", cm: 46.2, grams: 2400.0, text: "Honeydew melon (~2.4kg)" },
-  36: { size: "Romaine Lettuce", emoji: "🥬", cm: 47.4, grams: 2600.0, text: "Head of romaine (~2.6kg)" },
-  37: { size: "Swiss Chard", emoji: "🌿", cm: 48.6, grams: 2900.0, text: "Swiss chard (~2.9kg)" },
-  38: { size: "Leek Stalk", emoji: "🌱", cm: 49.8, grams: 3100.0, text: "Leek stalk (~3.1kg)" },
-  39: { size: "Mini Watermelon", emoji: "🍉", cm: 50.7, grams: 3300.0, text: "Mini watermelon (~3.3kg)" },
+  36: { size: "Large Cantaloupe", emoji: "🍈", cm: 47.4, grams: 2600.0, text: "Large Cantaloupe (~2.6kg)" },
+  37: { size: "Large Honeydew", emoji: "🍈", cm: 48.6, grams: 2900.0, text: "Large Honeydew (~2.9kg)" },
+  38: { size: "Small Watermelon", emoji: "🍉", cm: 49.8, grams: 3100.0, text: "Small Watermelon (~3.1kg)" },
+  39: { size: "Medium Watermelon", emoji: "🍉", cm: 50.7, grams: 3300.0, text: "Medium Watermelon (~3.3kg)" },
   40: { size: "Watermelon", emoji: "🍉", cm: 51.2, grams: 3500.0, text: "Full watermelon (~3.5kg)" }
 };
 
@@ -53,6 +53,7 @@ export function generate280DayDatabase() {
     const dayOfWeek = ((day - 1) % 7) + 1;
     const trimester = week <= 12 ? 1 : week <= 27 ? 2 : 3;
     const metric = WEEKLY_METRICS[week] || WEEKLY_METRICS[40];
+    const sizeWithArticle = `${/^[AEIOU]/.test(metric.size) ? 'an' : 'a'} ${metric.size}`;
 
     let p1 = "";
     let p2 = "";
@@ -94,7 +95,7 @@ export function generate280DayDatabase() {
     } else if (week <= 8) {
       // Early T1: Morning Sickness & Fatigue Peak
       const p1List = [
-        `Baby is the size of an ${metric.size}! Cardiac progenitor cells start rhythmic contractions. Mom's rising progesterone can cause nausea and extreme exhaustion.`,
+        `Baby is the size of ${sizeWithArticle}! Cardiac progenitor cells start rhythmic contractions. Mom's rising progesterone can cause nausea and extreme exhaustion.`,
         "Tiny arm and leg buds spud out from the embryo. Mom's stomach acid sensitivity increases, making morning sickness hit at any time of the day.",
         "Facial features like eye pigment and nasal pits are forming. Mom's expanding blood volume (rising by 45%) causes her heart to work 15% harder.",
         "The neural tube closes completely along baby's back. Mom may experience olfactory hypersensitivity—smelling odors from across the house.",
@@ -127,7 +128,7 @@ export function generate280DayDatabase() {
     } else if (week <= 12) {
       // Late T1: Organogenesis & 12-Week Milestone
       const p1List = [
-        `Baby is now as big as a ${metric.size}! All vital organ structures are present and refining. Mom's uterus expands to the size of a grapefruit.`,
+        `Baby is now as big as ${sizeWithArticle}! All vital organ structures are present and refining. Mom's uterus expands to the size of a grapefruit.`,
         "Fingernails and hair follicles begin forming on baby's extremities. Mom's placenta takes over hormone production, gradually easing peak nausea.",
         "Baby begins spontaneous twitching and movement inside the amniotic sac. Mom may feel pelvic heaviness as uterine ligaments stretch.",
         "Vocal cords are forming and baby can open and close their mouth. Mom's blood pressure drops slightly, which can cause sudden lightheadedness when standing.",
@@ -160,7 +161,7 @@ export function generate280DayDatabase() {
     } else if (week <= 16) {
       // Early T2: Energy Burst & Round Ligament Stretch
       const p1List = [
-        `Welcome to Trimester 2! Baby is the size of a ${metric.size}. Mom's energy burst returns as first-trimester fatigue fades.`,
+        `Welcome to Trimester 2! Baby is the size of ${sizeWithArticle}. Mom's energy burst returns as first-trimester fatigue fades.`,
         "Baby's facial muscles flex into mini squints and grimaces. Mom's uterus rises out of the pelvic cavity, relieving bladder pressure temporarily.",
         "Scalp hair patterns form and eyes become sensitive to light. Mom may feel sharp, quick pulls in her lower abdomen (round ligament pain).",
         "Baby's heart pumps over 25 quarts of blood per day. Mom's appetite increases significantly as fetal growth accelerates.",
@@ -193,7 +194,7 @@ export function generate280DayDatabase() {
     } else if (week <= 20) {
       // Mid T2: Quickening & Anatomy Scan (Halfway!)
       const p1List = [
-        `Baby is the size of a ${metric.size}! Vernix caseosa (a protective creamy layer) coats baby's skin. Mom may feel first flutters (quickening).`,
+        `Baby is the size of ${sizeWithArticle}! Vernix caseosa (a protective creamy layer) coats baby's skin. Mom may feel first flutters (quickening).`,
         "Neural myelination accelerates in baby's brain. Mom's center of gravity shifts forward, altering her pelvic alignment.",
         "Baby develops distinct sleep and wake cycles. Mom might experience nasal congestion or mild nosebleeds due to increased mucous membrane blood flow.",
         "Sensory nerve endings for touch, taste, and hearing are operational. Mom's abdominal wall stretches to accommodate the rising bump.",
@@ -226,7 +227,7 @@ export function generate280DayDatabase() {
     } else if (week <= 24) {
       // Late T2: Taste Buds, Hearing & Viability Milestone
       const p1List = [
-        `Baby is the size of an ${metric.size}! Taste buds are active and baby swallows amniotic fluid. Mom may experience mild acid reflux.`,
+        `Baby is the size of ${sizeWithArticle}! Taste buds are active and baby swallows amniotic fluid. Mom may experience mild acid reflux.`,
         "Inner ear balance structures mature, letting baby feel orientation. Mom's leg muscles carry extra weight, triggering night calf cramps.",
         "Footprints and palm creases are fully formed. Mom's skin might itch as abdominal tissues stretch to make room.",
         "Capillaries form in baby's lungs. Mom may take a Glucose Tolerance Test around this stage to screen for gestational diabetes.",
@@ -259,7 +260,7 @@ export function generate280DayDatabase() {
     } else if (week <= 28) {
       // Early T3 Transition & Rapid Brain Growth
       const p1List = [
-        `Welcome to Trimester 3! Baby is the size of a ${metric.size} (~1kg). Brain tissue booms with neural activity and REM sleep dreaming.`,
+        `Welcome to Trimester 3! Baby is the size of ${sizeWithArticle} (~1kg). Brain tissue booms with neural activity and REM sleep dreaming.`,
         "Baby's eyes open and close naturally. Mom's breathing becomes shallower as the rising uterus presses up against her diaphragm.",
         "Subcutaneous fat deposits smooth out baby's skin wrinkles. Mom may feel Braxton Hicks practice contractions (painless belly tightening).",
         "Bones are fully developed, though pliable. Calcium demands peak, which can cause mom to experience back tightness.",
@@ -292,7 +293,7 @@ export function generate280DayDatabase() {
     } else if (week <= 32) {
       // Mid T3: Space Constraints & Nesting Surge
       const p1List = [
-        `Baby is the size of a ${metric.size} (~1.7kg). Space inside the womb is tight; kicks turn into strong rolls and elbow stretches.`,
+        `Baby is the size of ${sizeWithArticle} (~1.7kg). Space inside the womb is tight; kicks turn into strong rolls and elbow stretches.`,
         "Toenails are fully grown. Mom's stomach capacity is reduced by uterine crowding, making large meals uncomfortable.",
         "Baby practices breathing movements by inhaling amniotic fluid. Mom's pelvic joints soften due to relaxin hormone expansion.",
         "All five senses are functional. Mom may experience lower back pressure and increased urinary urgency.",
@@ -325,7 +326,7 @@ export function generate280DayDatabase() {
     } else if (week <= 36) {
       // Late T3: Car Seat & Hospital Prep
       const p1List = [
-        `Baby is the size of a ${metric.size} (~2.6kg)! Head-down positioning (lightening) may occur, easing mom's breathing but increasing pelvic pressure.`,
+        `Baby is the size of ${sizeWithArticle} (~2.6kg)! Head-down positioning (lightening) may occur, easing mom's breathing but increasing pelvic pressure.`,
         "Central nervous system is mature. Mom's cervical tissue begins early softening (effacement) in preparation for labor.",
         "Kidneys are fully developed and liver can process waste. Mom may experience more frequent Braxton Hicks surges.",
         "Fat layers round out baby's cheeks and shoulders. Mom's pelvic tightness increases as baby settles into the birth canal.",
@@ -358,7 +359,7 @@ export function generate280DayDatabase() {
     } else {
       // Weeks 37-40+: Full Term & Delivery Countdown
       const p1List = [
-        `Full Term Milestone! Baby is the size of a ${metric.size} (~3.2-3.5kg) and could safely arrive any day now.`,
+        `Full Term Milestone! Baby is the size of ${sizeWithArticle} (~3.2-3.5kg) and could safely arrive any day now.`,
         "Baby's hand grip is remarkably strong. Mom's body produces oxytocin, preparing uterine muscles for active labor surges.",
         "Lungs are fully capable of atmospheric breathing. Mom may notice loss of the mucus plug or bloody show.",
         "Baby continues refining brain and lung tissues. Mom's pelvic pressure is intense as baby sits low in the birth canal.",
