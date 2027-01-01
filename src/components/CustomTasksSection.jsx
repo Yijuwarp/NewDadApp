@@ -31,7 +31,7 @@ export default function CustomTasksSection({
   };
 
   const handleToggle = (taskId) => {
-    const isCompletedNow = !completedCustomTasks[taskId];
+    const isCompletedNow = !completedCustomTasks[`${selectedDay}_${taskId}`];
     onToggleCustomTask(taskId, isCompletedNow);
 
     if (isCompletedNow) {
