@@ -1,124 +1,109 @@
-import React from 'react';
-import { Calendar, ChevronLeft, ChevronRight, Filter } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Calendar } from 'lucide-react';
 import { WEEK_INFO } from '../data/pregnancyData';
+
+const ALL_WEEKS = Array.from({ length: 40 }, (_, i) => i + 1);
+const FILTERS = [
+  { label: 'All 40 Weeks', from: 1, to: 40 },
+  { label: 'T1 (W1-12)', from: 1, to: 12 },
+  { label: 'T2 (W13-27)', from: 13, to: 27 },
+  { label: 'T3 (W28-40)', from: 28, to: 40 }
+];
 
 export default function TimelineNav({
   selectedWeek,
   selectedDay,
   currentWeek,
   currentDay,
+  completedTasks,
   onSelectWeek,
-  onSelectDay,
-  trimesterFilter,
-  onSetTrimesterFilter
+  onSelectDay
 }) {
-  // Filter weeks based on trimester tab
-  const allWeeks = Array.from({ length: 40 }, (_, i) => i + 1);
-  const filteredWeeks = allWeeks.filter((w) => {
-    if (trimesterFilter === 1) return w >= 1 && w <= 12;
-    if (trimesterFilter === 2) return w >= 13 && w <= 27;
-    if (trimesterFilter === 3) return w >= 28 && w <= 40;
-    return true;
-  });
+  const [filterIndex, setFilterIndex] = useState(0);
+  const weeksRef = useRef(null);
 
-  // Calculate day range for selected week
-  const startDayOfWeek = (selectedWeek - 1) * 7 + 1;
-  const daysInSelectedWeek = Array.from({ length: 7 }, (_, i) => Math.min(280, startDayOfWeek + i));
+  // If a day outside the filter is opened elsewhere (search, today), show all weeks
+  useEffect(() => {
+    setFilterIndex((index) =>
+      selectedWeek >= FILTERS[index].from && selectedWeek <= FILTERS[index].to ? index : 0
+    );
+  }, [selectedWeek]);
+
+  // Keep the selected week in view. Scrolls only the strip, never the page.
+  useEffect(() => {
+    const strip = weeksRef.current;
+    const active = strip.querySelector('.week-pill.active');
+    strip.scrollLeft = active
+      ? active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2
+      : 0;
+  }, [selectedWeek, filterIndex]);
+
+  const { from, to } = FILTERS[filterIndex];
+  const firstDay = (selectedWeek - 1) * 7 + 1;
 
   return (
-    <div className="timeline-nav-wrapper">
+    <section className="timeline-nav-wrapper" aria-label="Timeline">
       <div className="timeline-header">
-        <div className="timeline-title">
+        <h2 className="timeline-title">
           <Calendar size={18} color="var(--accent-indigo)" />
           <span>Timeline Explorer</span>
-        </div>
+        </h2>
 
         <div className="trimester-tabs">
-          <button
-            className={`tab-btn ${trimesterFilter === 0 ? 'active' : ''}`}
-            onClick={() => onSetTrimesterFilter(0)}
-          >
-            All 40 Weeks
-          </button>
-          <button
-            className={`tab-btn ${trimesterFilter === 1 ? 'active' : ''}`}
-            onClick={() => onSetTrimesterFilter(1)}
-          >
-            T1 (W1-12)
-          </button>
-          <button
-            className={`tab-btn ${trimesterFilter === 2 ? 'active' : ''}`}
-            onClick={() => onSetTrimesterFilter(2)}
-          >
-            T2 (W13-27)
-          </button>
-          <button
-            className={`tab-btn ${trimesterFilter === 3 ? 'active' : ''}`}
-            onClick={() => onSetTrimesterFilter(3)}
-          >
-            T3 (W28-40)
-          </button>
+          {FILTERS.map((filter, index) => (
+            <button
+              key={filter.label}
+              type="button"
+              className={`tab-btn ${filterIndex === index ? 'active' : ''}`}
+              aria-pressed={filterIndex === index}
+              onClick={() => setFilterIndex(index)}
+            >
+              {filter.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Week Selector Pills */}
-      <div style={{ marginBottom: '14px' }}>
-        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '8px', fontWeight: '600' }}>
-          Select Week:
-        </div>
-        <div className="weeks-scroll">
-          {filteredWeeks.map((weekNum) => {
-            const isSelected = selectedWeek === weekNum;
-            const isTodayWeek = currentWeek === weekNum;
-            const meta = WEEK_INFO[weekNum];
-
-            return (
-              <button
-                key={weekNum}
-                className={`week-pill ${isSelected ? 'active' : ''} ${isTodayWeek ? 'today' : ''}`}
-                onClick={() => {
-                  onSelectWeek(weekNum);
-                  // Default to first day of that week or today if current week
-                  const defaultDay = (weekNum - 1) * 7 + 1;
-                  onSelectDay(defaultDay);
-                }}
-              >
-                <span>Wk {weekNum}</span>
-                <span className="week-pill-sub">{meta?.sizeEmoji} {meta?.size}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="weeks-scroll" ref={weeksRef}>
+        {ALL_WEEKS.slice(from - 1, to).map((week) => {
+          const isSelected = selectedWeek === week;
+          return (
+            <button
+              key={week}
+              type="button"
+              className={`week-pill ${isSelected ? 'active' : ''} ${currentWeek === week ? 'today' : ''}`}
+              aria-pressed={isSelected}
+              onClick={() => onSelectWeek(week)}
+            >
+              <span>Wk {week}</span>
+              <span className="week-pill-sub">{WEEK_INFO[week].sizeEmoji} {WEEK_INFO[week].size}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Day Selector within Week */}
       <div className="days-in-week-row">
-        <span className="days-in-week-label">
-          Select Day in Week {selectedWeek}:
-        </span>
+        <span className="days-in-week-label">Days in Week {selectedWeek}:</span>
         <div className="days-in-week-btns">
-          {daysInSelectedWeek.map((dayNum) => {
-            const isSelected = selectedDay === dayNum;
-            const isToday = currentDay === dayNum;
-
+          {Array.from({ length: 7 }, (_, i) => firstDay + i).map((day) => {
+            const isSelected = selectedDay === day;
+            const isToday = currentDay === day;
+            const isDone = !!completedTasks[day];
             return (
               <button
-                key={dayNum}
-                onClick={() => onSelectDay(dayNum)}
-                className={`tab-btn ${isSelected ? 'active' : ''}`}
-                style={{
-                  borderRadius: '20px',
-                  padding: '6px 12px',
-                  borderColor: isToday ? 'var(--accent-gold)' : isSelected ? 'var(--accent-indigo)' : 'var(--border-subtle)',
-                  fontWeight: isToday || isSelected ? '700' : '500'
-                }}
+                key={day}
+                type="button"
+                onClick={() => onSelectDay(day)}
+                className={`tab-btn day-btn ${isSelected ? 'active' : ''} ${isToday ? 'today' : ''}`}
+                aria-pressed={isSelected}
+                aria-label={`Day ${day}${isToday ? ', today' : ''}${isDone ? ', task done' : ''}`}
               >
-                Day {dayNum} {isToday && '📍'}
+                Day {day}{isToday && ' 📍'}{isDone && ' ✓'}
               </button>
             );
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

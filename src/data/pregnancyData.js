@@ -81,11 +81,11 @@ export const DAD_TOOLKIT = {
     { id: "hb-10", title: "Infant Car Seat installed in car base", category: "Safety" }
   ],
   emergencyContacts: [
-    { title: "OB-GYN / Midwife Clinic", note: "Call when contractions are 5 mins apart lasting 1 min for 1 hour" },
-    { title: "Hospital Labor & Delivery Line", note: "Notify them when on the way to triage" },
-    { title: "Pediatrician Office", note: "Required for hospital discharge check" },
-    { title: "Doula / Birth Partner", note: "Notify at early labor phase" },
-    { title: "Family / Pet Care Backup", note: "On call for house/pet duty during hospital stay" }
+    { id: "ob", title: "OB-GYN / Midwife Clinic", note: "Call when contractions are 5 mins apart lasting 1 min for 1 hour" },
+    { id: "hospital", title: "Hospital Labor & Delivery Line", note: "Notify them when on the way to triage" },
+    { id: "pediatrician", title: "Pediatrician Office", note: "Required for hospital discharge check" },
+    { id: "doula", title: "Doula / Birth Partner", note: "Notify at early labor phase" },
+    { id: "family", title: "Family / Pet Care Backup", note: "On call for house/pet duty during hospital stay" }
   ],
   lingoCheatSheet: [
     { term: "Braxton Hicks", def: "Practice contractions that tighten the belly intermittently without cervical dilation." },

@@ -1,98 +1,77 @@
-import React, { useState } from 'react';
-import { Calendar, X, Heart, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { Calendar, Heart, Sparkles } from 'lucide-react';
+import Modal from './Modal';
+import { addDays, formatDate, isDateString, PREGNANCY_DAYS } from '../utils/dates';
 
-export default function DueDateModal({ isOpen, onClose, onSave, currentDueDate }) {
-  const [selectedDate, setSelectedDate] = useState(
-    currentDueDate || new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-  );
+const OVERDUE_ALLOWANCE = 28;
 
-  if (!isOpen) return null;
+export default function DueDateModal({ onClose, onSave, currentDueDate, today }) {
+  const [mode, setMode] = useState('due'); // 'due' or 'period'
+  const [dueInput, setDueInput] = useState(currentDueDate || '');
+  const [periodInput, setPeriodInput] = useState('');
 
-  const handleQuickSelect = (daysFromNow) => {
-    const target = new Date();
-    target.setDate(target.getDate() + daysFromNow);
-    setSelectedDate(target.toISOString().split('T')[0]);
-  };
+  const isDue = mode === 'due';
+  const value = isDue ? dueInput : periodInput;
+  const min = isDue ? addDays(today, -OVERDUE_ALLOWANCE) : addDays(today, -PREGNANCY_DAYS - OVERDUE_ALLOWANCE);
+  const max = isDue ? addDays(today, PREGNANCY_DAYS) : today;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (selectedDate) {
-      onSave(selectedDate);
-      onClose();
-    }
+    if (!isDateString(value)) return;
+    onSave(isDue ? value : addDays(value, PREGNANCY_DAYS));
+    onClose();
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="brand-icon-wrapper" style={{ width: '36px', height: '36px' }}>
-              <Calendar size={18} color="#ffffff" />
-            </div>
-            <h3 className="modal-title">Set Expecting Due Date</h3>
-          </div>
-          <button className="btn-icon" onClick={onClose}>
-            <X size={18} />
+    <Modal
+      title={currentDueDate ? 'Change Due Date' : 'When is baby due?'}
+      icon={
+        <div className="brand-icon-wrapper" style={{ width: '36px', height: '36px' }}>
+          <Calendar size={18} color="#ffffff" />
+        </div>
+      }
+      onClose={onClose}
+    >
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label className="form-label" htmlFor="due-date-input">
+            {isDue ? 'Estimated due date' : "First day of mom's last period"}
+          </label>
+          <input
+            key={mode}
+            id="due-date-input"
+            type="date"
+            className="form-input"
+            value={value}
+            min={min}
+            max={max}
+            onChange={(e) => (isDue ? setDueInput : setPeriodInput)(e.target.value)}
+            required
+          />
+          {!isDue && isDateString(periodInput) && (
+            <p className="form-hint">Estimated due date: {formatDate(addDays(periodInput, PREGNANCY_DAYS))}</p>
+          )}
+          <button type="button" className="link-btn" onClick={() => setMode(isDue ? 'period' : 'due')}>
+            {isDue ? "Don't know it yet? Estimate from her last period" : 'I know the due date'}
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label">Select Partner's Estimated Due Date</label>
-            <input
-              type="date"
-              className="form-input"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              required
-            />
+        <div className="info-box">
+          <div className="info-box-title">
+            <Sparkles size={14} /> How this works
           </div>
+          We count 280 days (40 weeks) back from the due date to work out today's advice. If your doctor gives you a different date after a scan, update it here.
+        </div>
 
-          <div style={{ marginBottom: '20px' }}>
-            <label className="form-label" style={{ fontSize: '0.8rem' }}>Quick Shortcuts for Demo / Setup:</label>
-            <div className="preset-dates-grid">
-              <button
-                type="button"
-                className="preset-btn"
-                onClick={() => handleQuickSelect(240)}
-              >
-                🌱 T1 (In 8 Mo)
-              </button>
-              <button
-                type="button"
-                className="preset-btn"
-                onClick={() => handleQuickSelect(140)}
-              >
-                🍌 T2 (In 4.5 Mo)
-              </button>
-              <button
-                type="button"
-                className="preset-btn"
-                onClick={() => handleQuickSelect(30)}
-              >
-                🍉 T3 (In 1 Mo)
-              </button>
-            </div>
-          </div>
-
-          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '12px', marginBottom: '20px', fontSize: '0.85rem', color: '#9ca3af' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontWeight: '700', marginBottom: '4px' }}>
-              <Sparkles size={14} /> How this works
-            </div>
-            Pregnancy is calculated as 280 days (40 weeks) counting backwards from your due date. We'll automatically calculate your exact current day and show you today's customized dad advice!
-          </div>
-
-          <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
-            <button type="button" className="tab-btn" onClick={onClose}>
-              Cancel
-            </button>
-            <button type="submit" className="btn-primary">
-              <Heart size={16} /> Save & Calculate
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+          <button type="button" className="tab-btn" onClick={onClose}>
+            {currentDueDate ? 'Cancel' : 'Just browse'}
+          </button>
+          <button type="submit" className="btn-primary">
+            <Heart size={16} /> Save
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 }

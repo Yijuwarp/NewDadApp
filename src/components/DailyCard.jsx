@@ -1,20 +1,18 @@
-import React from 'react';
 import {
   Sparkles,
   Wrench,
   HeartHandshake,
   Check,
   Bookmark,
-  Share2,
   ChevronLeft,
   ChevronRight,
-  CheckCircle2,
   Copy
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function DailyCard({
   advice,
+  isToday,
   isTaskCompleted,
   onToggleTask,
   isBookmarked,
@@ -29,6 +27,7 @@ export default function DailyCard({
     if (newState) {
       // Trigger subtle confetti burst
       confetti({
+        disableForReducedMotion: true,
         particleCount: 40,
         spread: 60,
         origin: { y: 0.8 },
@@ -38,10 +37,14 @@ export default function DailyCard({
     }
   };
 
-  const handleCopyNiceThing = () => {
+  const handleCopyNiceThing = async () => {
     const textToCopy = `Nice thing for today: "${advice.niceThingToDo}" (Expecting Dad Daily Guide)`;
-    navigator.clipboard.writeText(textToCopy);
-    onShowToast('📋 Copied nice gesture to clipboard!');
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      onShowToast('📋 Copied nice gesture to clipboard!');
+    } catch {
+      onShowToast('Could not copy. Your browser blocked clipboard access.');
+    }
   };
 
   return (
@@ -49,10 +52,10 @@ export default function DailyCard({
       <div className="daily-card-header">
         <div className="daily-card-title-group">
           <h2 className="daily-card-title">
-            Day {advice.day} Daily Advice
+            {isToday ? "Today's Advice" : `Day ${advice.day} Advice`}
           </h2>
           <span className="daily-card-subinfo">
-            Week {advice.week} · {advice.weekInfo?.sizeEmoji} {advice.weekInfo?.size}
+            {isToday && `Day ${advice.day} · `}Week {advice.week} · {advice.weekInfo?.sizeEmoji} {advice.weekInfo?.size}
           </span>
         </div>
 
@@ -61,6 +64,8 @@ export default function DailyCard({
             className="btn-icon"
             onClick={() => onToggleBookmark(advice.day)}
             title={isBookmarked ? 'Remove bookmark' : 'Bookmark this day'}
+            aria-label="Bookmark this day"
+            aria-pressed={isBookmarked}
             style={{ borderColor: isBookmarked ? 'var(--accent-amber)' : 'var(--border-subtle)' }}
           >
             <Bookmark size={18} color={isBookmarked ? 'var(--accent-amber)' : 'currentColor'} fill={isBookmarked ? 'var(--accent-amber)' : 'none'} />
@@ -71,6 +76,7 @@ export default function DailyCard({
             onClick={onPrevDay}
             disabled={advice.day <= 1}
             title="Previous Day"
+            aria-label="Previous Day"
             style={{ opacity: advice.day <= 1 ? 0.4 : 1 }}
           >
             <ChevronLeft size={18} />
@@ -81,6 +87,7 @@ export default function DailyCard({
             onClick={onNextDay}
             disabled={advice.day >= 280}
             title="Next Day"
+            aria-label="Next Day"
             style={{ opacity: advice.day >= 280 ? 0.4 : 1 }}
           >
             <ChevronRight size={18} />
@@ -121,14 +128,14 @@ export default function DailyCard({
             {advice.whatShouldYouDo}
           </p>
 
-          <div className="task-checkbox-wrapper" onClick={handleTaskClick}>
-            <div className={`task-checkbox ${isTaskCompleted ? 'checked' : ''}`}>
+          <button type="button" role="checkbox" aria-checked={isTaskCompleted} className="check-row task-checkbox-wrapper" onClick={handleTaskClick}>
+            <span className={`task-checkbox ${isTaskCompleted ? 'checked' : ''}`}>
               {isTaskCompleted && <Check size={14} />}
-            </div>
-            <span className={`task-checkbox-label ${isTaskCompleted ? 'checked' : ''}`}>
-              {isTaskCompleted ? 'Completed today\'s action item!' : 'Mark action item as done'}
             </span>
-          </div>
+            <span className={`task-checkbox-label ${isTaskCompleted ? 'checked' : ''}`}>
+              {isTaskCompleted ? 'Action item done!' : 'Mark action item as done'}
+            </span>
+          </button>
         </div>
 
         {/* Paragraph 3: Nice thing to do */}
