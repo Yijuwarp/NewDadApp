@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { Plus, Trash2, Check, Pill, Clock, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { Plus, Trash2, Check, Pill } from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+const TIME_ORDER = ['Morning', 'Afternoon', 'Night', 'Anytime'];
 
 export default function CustomTasksSection({
   selectedDay,
@@ -13,6 +15,10 @@ export default function CustomTasksSection({
 }) {
   const [taskText, setTaskText] = useState('');
   const [timeCategory, setTimeCategory] = useState('Morning'); // Morning, Afternoon, Night, Anytime
+
+  const sortedTasks = [...customTasks].sort(
+    (a, b) => TIME_ORDER.indexOf(a.timeOfDay) - TIME_ORDER.indexOf(b.timeOfDay)
+  );
 
   const handleAddTask = (e) => {
     e.preventDefault();
@@ -27,7 +33,7 @@ export default function CustomTasksSection({
 
     onAddCustomTask(newTask);
     setTaskText('');
-    onShowToast(`✨ Custom task added! Saved to cookies.`);
+    onShowToast('✨ Custom task added!');
   };
 
   const handleToggle = (taskId) => {
@@ -36,6 +42,7 @@ export default function CustomTasksSection({
 
     if (isCompletedNow) {
       confetti({
+        disableForReducedMotion: true,
         particleCount: 35,
         spread: 50,
         origin: { y: 0.8 },
@@ -67,7 +74,7 @@ export default function CustomTasksSection({
           </div>
           <div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Custom Tracker (Saved in Cookies)
+              Repeats every day
             </div>
             <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: '800', color: '#ffffff' }}>
               Daily Medication & Custom Tasks
@@ -85,13 +92,16 @@ export default function CustomTasksSection({
         <input
           type="text"
           className="form-input task-input-field"
-          placeholder="Add task (e.g. Take medication X, prenatal vitamins)..."
+          placeholder="Add a task, like prenatal vitamins"
+          aria-label="New daily task"
+          maxLength={120}
           value={taskText}
           onChange={(e) => setTaskText(e.target.value)}
         />
 
         <select
           className="form-input task-select-field"
+          aria-label="Time of day"
           value={timeCategory}
           onChange={(e) => setTimeCategory(e.target.value)}
         >
@@ -109,11 +119,11 @@ export default function CustomTasksSection({
       {/* List of Custom Tasks */}
       {customTasks.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-dim)', fontSize: '0.88rem', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px dashed var(--border-subtle)' }}>
-          No custom daily tasks added yet. Add items like "Take medication X in morning", "Take prenatal vitamins", or "Refill water bottle".
+          No custom daily tasks added yet. Add things like "Take prenatal vitamins" or "Refill water bottle".
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {customTasks.map((task) => {
+          {sortedTasks.map((task) => {
             const taskKey = `${selectedDay}_${task.id}`;
             const isChecked = !!completedCustomTasks[taskKey];
 
@@ -132,14 +142,18 @@ export default function CustomTasksSection({
                   transition: 'all 0.2s ease'
                 }}
               >
-                <div
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', flex: 1 }}
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={isChecked}
+                  className="check-row"
+                  style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}
                   onClick={() => handleToggle(task.id)}
                 >
-                  <div className={`task-checkbox ${isChecked ? 'checked' : ''}`}>
+                  <span className={`task-checkbox ${isChecked ? 'checked' : ''}`}>
                     {isChecked && <Check size={14} />}
-                  </div>
-                  <div>
+                  </span>
+                  <span style={{ overflowWrap: 'anywhere' }}>
                     <span
                       style={{
                         fontWeight: '600',
@@ -162,13 +176,14 @@ export default function CustomTasksSection({
                     >
                       {task.timeOfDay}
                     </span>
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 <button
                   className="btn-icon"
                   onClick={() => onRemoveCustomTask(task.id)}
                   title="Remove task"
+                  aria-label={`Remove task: ${task.title}`}
                   style={{ width: '32px', height: '32px', border: 'none', color: 'var(--text-muted)' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-rose)')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}

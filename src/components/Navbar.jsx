@@ -1,10 +1,9 @@
-import React from 'react';
 import { Calendar, Search, ShieldCheck, Bookmark, HeartHandshake } from 'lucide-react';
+import { formatDate } from '../utils/dates';
 
 export default function Navbar({
   dueDate,
-  currentWeek,
-  currentDay,
+  stats,
   onOpenDueDateModal,
   onOpenSearchModal,
   onOpenToolkitModal,
@@ -12,10 +11,6 @@ export default function Navbar({
   onToggleFavorites,
   showOnlyFavorites
 }) {
-  const formattedDate = dueDate
-    ? new Date(dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-    : 'Set Due Date';
-
   return (
     <header className="app-header">
       <div className="header-main-content">
@@ -33,13 +28,15 @@ export default function Navbar({
           <button
             className="due-date-badge"
             onClick={onOpenDueDateModal}
-            title="Click to edit due date"
+            title="Edit due date"
           >
             <Calendar size={15} color="#fbbf24" />
-            <span className="due-date-label">Due: {formattedDate}</span>
-            <span className="due-date-stats">
-              (W{currentWeek}·D{currentDay})
-            </span>
+            <span className="due-date-label">{dueDate ? `Due: ${formatDate(dueDate)}` : 'Set due date'}</span>
+            {stats && (
+              <span className="due-date-stats">
+                (W{stats.currentWeek}·D{stats.currentDay})
+              </span>
+            )}
           </button>
 
           <div className="header-icon-buttons">
@@ -47,6 +44,7 @@ export default function Navbar({
               className="btn-icon"
               onClick={onOpenSearchModal}
               title="Search daily advice"
+              aria-label="Search daily advice"
             >
               <Search size={18} />
             </button>
@@ -55,6 +53,7 @@ export default function Navbar({
               className="btn-icon"
               onClick={onOpenToolkitModal}
               title="Dad Toolkit & Hospital Bag"
+              aria-label="Dad Toolkit and Hospital Bag"
             >
               <ShieldCheck size={18} color="#10b981" />
             </button>
@@ -63,6 +62,8 @@ export default function Navbar({
               className={`btn-icon ${showOnlyFavorites ? 'active' : ''}`}
               onClick={onToggleFavorites}
               title="Bookmarked daily tips"
+              aria-label={`Bookmarked daily tips (${bookmarkedCount})`}
+              aria-pressed={showOnlyFavorites}
               style={{ position: 'relative', borderColor: showOnlyFavorites ? 'var(--accent-amber)' : 'var(--border-subtle)' }}
             >
               <Bookmark size={18} color={showOnlyFavorites ? 'var(--accent-amber)' : 'currentColor'} />

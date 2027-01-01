@@ -1,116 +1,119 @@
-import React, { useState } from 'react';
-import { Search, X, Calendar, Sparkles } from 'lucide-react';
-import { getDailyAdvice } from '../data/pregnancyData';
+import { useEffect, useRef, useState } from 'react';
+import { Search } from 'lucide-react';
+import Modal from './Modal';
+import { getDailyAdvice, WEEK_INFO } from '../data/pregnancyData';
+import { PREGNANCY_DAYS } from '../utils/dates';
 
-export default function SearchModal({ isOpen, onClose, onSelectDay }) {
-  const [query, setQuery] = useState('');
+const PILLARS = [
+  ['whatIsGoingOn', '✨ What is going on'],
+  ['whatShouldYouDo', '🛠️ What should you do'],
+  ['niceThingToDo', '💝 Nice thing to do']
+];
+const QUICK_TAGS = ['Nursery', 'Hospital', 'Car Seat', 'Ultrasound', 'Nausea', 'Massage', 'Labor'];
 
-  if (!isOpen) return null;
+// Matches from the start of a word, so "labor" does not match "elaborate".
+// The same advice appears on several days, so it is returned once with its days.
+function searchAdvice(query) {
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(^|[^a-z0-9])${escaped}`, 'i');
+  const results = new Map();
 
-  // Search across all 280 days
-  const results = [];
-  if (query.trim().length >= 2) {
-    const q = query.toLowerCase();
-    for (let day = 1; day <= 280; day++) {
-      const advice = getDailyAdvice(day);
-      if (
-        advice.whatIsGoingOn.toLowerCase().includes(q) ||
-        advice.whatShouldYouDo.toLowerCase().includes(q) ||
-        advice.niceThingToDo.toLowerCase().includes(q) ||
-        advice.weekInfo.size.toLowerCase().includes(q)
-      ) {
-        results.push(advice);
-      }
-      if (results.length >= 20) break; // Limit search results preview
+  for (const [week, info] of Object.entries(WEEK_INFO)) {
+    if (pattern.test(info.size)) {
+      results.set(`size-${week}`, {
+        label: '📏 Baby size',
+        text: `Week ${week}: ${info.sizeEmoji} ${info.size}`,
+        days: [(week - 1) * 7 + 1]
+      });
     }
   }
 
-  const quickTags = ['Nursery', 'Hospital', 'Car Seat', 'Ultrasound', 'Nausea', 'Massage', 'Labor'];
+  for (let day = 1; day <= PREGNANCY_DAYS; day++) {
+    const advice = getDailyAdvice(day);
+    for (const [field, label] of PILLARS) {
+      const text = advice[field];
+      if (!pattern.test(text)) continue;
+      const key = `${field}-${text}`;
+      if (!results.has(key)) results.set(key, { label, text, days: [] });
+      results.get(key).days.push(day);
+    }
+  }
+  return [...results.entries()];
+}
+
+export default function SearchModal({ onClose, onSelectDay }) {
+  const [query, setQuery] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => inputRef.current.focus(), []);
+
+  const trimmed = query.trim();
+  const results = trimmed.length >= 2 ? searchAdvice(trimmed) : [];
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '640px' }} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Search size={20} color="var(--accent-indigo)" />
-            <h3 className="modal-title">Search Dad Advice & Topics</h3>
-          </div>
-          <button className="btn-icon" onClick={onClose}>
-            <X size={18} />
+    <Modal
+      title="Search Advice"
+      icon={<Search size={20} color="var(--accent-indigo)" />}
+      maxWidth="640px"
+      onClose={onClose}
+    >
+      <div className="search-input-wrapper">
+        <Search size={18} className="search-icon" />
+        <input
+          ref={inputRef}
+          type="search"
+          className="search-input"
+          placeholder="Try hospital bag or massage"
+          aria-label="Search advice"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+
+      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '20px' }}>
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', alignSelf: 'center' }}>Popular:</span>
+        {QUICK_TAGS.map((tag) => (
+          <button
+            key={tag}
+            type="button"
+            className="tab-btn"
+            onClick={() => setQuery(tag)}
+            style={{ fontSize: '0.75rem', borderRadius: '20px' }}
+          >
+            {tag}
           </button>
-        </div>
+        ))}
+      </div>
 
-        <div className="search-input-wrapper">
-          <Search size={18} className="search-icon" />
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search keywords (e.g. Hospital bag, Ultrasound, Massage, Labor)..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            autoFocus
-          />
-        </div>
+      <p className="search-status" role="status">
+        {trimmed.length < 2
+          ? 'Type at least 2 characters to search all 280 days.'
+          : results.length === 0
+          ? `No matches for "${trimmed}". Try a word like crib, snack or doctor.`
+          : `${results.length} ${results.length === 1 ? 'match' : 'matches'}. Pick a day to open it.`}
+      </p>
 
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '20px' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)', alignSelf: 'center' }}>Popular:</span>
-          {quickTags.map((tag) => (
-            <button
-              key={tag}
-              className="tab-btn"
-              onClick={() => setQuery(tag)}
-              style={{ fontSize: '0.75rem', borderRadius: '20px' }}
-            >
-              {tag}
-            </button>
-          ))}
-        </div>
-
-        <div style={{ maxHeight: '360px', overflowY: 'auto' }}>
-          {query.trim().length < 2 ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-dim)', fontSize: '0.9rem' }}>
-              Type at least 2 characters to search across all 280 days of dad advice.
-            </div>
-          ) : results.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-dim)', fontSize: '0.9rem' }}>
-              No matches found for "{query}". Try another term like 'crib', 'food', or 'doctor'.
-            </div>
-          ) : (
-            results.map((advice) => (
-              <div
-                key={advice.day}
+      {results.map(([key, result]) => (
+        <div key={key} className="search-result">
+          <div className="search-result-label">{result.label}</div>
+          <p className="search-result-text">{result.text}</p>
+          <div className="days-in-week-btns">
+            {result.days.map((day) => (
+              <button
+                key={day}
+                type="button"
+                className="tab-btn day-btn"
                 onClick={() => {
-                  onSelectDay(advice.day);
+                  onSelectDay(day);
                   onClose();
                 }}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '12px',
-                  padding: '14px',
-                  marginBottom: '10px',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-indigo)'}
-                onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ fontWeight: '700', color: 'var(--accent-indigo)' }}>
-                    Day {advice.day} (Week {advice.week})
-                  </span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                    {advice.weekInfo.sizeEmoji} {advice.weekInfo.size}
-                  </span>
-                </div>
-                <div style={{ fontSize: '0.85rem', color: '#d1d5db', lineClamp: 2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                  🛠️ <strong>Task:</strong> {advice.whatShouldYouDo}
-                </div>
-              </div>
-            ))
-          )}
+                Day {day}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      ))}
+    </Modal>
   );
 }

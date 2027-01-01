@@ -55,6 +55,10 @@ export function generate280DayDatabase() {
     const metric = WEEKLY_METRICS[week] || WEEKLY_METRICS[40];
     const sizeWithArticle = `${/^[AEIOU]/.test(metric.size) ? 'an' : 'a'} ${metric.size}`;
 
+    const weight = metric.grams >= 1000 ? `${metric.grams / 1000}kg` : `${metric.grams}g`;
+
+    // Each list below repeats for every week in its block, so a line that is only
+    // true in one week needs a "week ===" check.
     let p1 = "";
     let p2 = "";
     let p3 = "";
@@ -134,7 +138,9 @@ export function generate280DayDatabase() {
         "Vocal cords are forming and baby can open and close their mouth. Mom's blood pressure drops slightly, which can cause sudden lightheadedness when standing.",
         "Pituitary gland starts producing hormones. Mom's skin may show early hyperpigmentation or glowing vascularity due to estrogen.",
         "Red blood cells are being produced by the fetal spleen. Mom's mood stabilizes as hCG levels plateau and placenta takes the lead.",
-        "Passing Week 12! Miscarriage risk drops dramatically. Baby has fully formed fingers and toes with unique fingerprint ridges."
+        week === 12
+          ? "Passing Week 12! Miscarriage risk drops dramatically. Baby has fully formed fingers and toes with unique fingerprint ridges."
+          : "Baby's fingers and toes are losing their webbing and becoming distinct. Mom may still tire easily, so rest stays a priority."
       ];
       const p2List = [
         "Help compile a list of questions for the upcoming 12-week prenatal checkup and nuchal translucency scan.",
@@ -143,11 +149,15 @@ export function generate280DayDatabase() {
         "Research local prenatal exercise or yoga classes that you can support or attend together.",
         "Help organize her wardrobe, pulling out comfortable stretch waistbands and loose-fitting tops.",
         "Discuss when and how you'd like to share your pregnancy announcement with extended family and friends.",
-        "Attend the 12-week ultrasound appointment in person, listen to the heartbeat, and request printed scan photos."
+        week === 12
+          ? "Attend the 12-week ultrasound appointment in person, listen to the heartbeat, and request printed scan photos."
+          : "Put the 12-week ultrasound on your calendar now and arrange time off so you can be there in person."
       ];
       const p3List = [
-        "Plan a special, low-stress celebratory dinner to mark reaching the reassuring 12-week milestone.",
-        "Frame one of the 12-week ultrasound photos and place it on her nightstand as a joyful daily reminder.",
+        week === 12
+          ? "Plan a special, low-stress celebratory dinner to mark reaching the reassuring 12-week milestone."
+          : "Plan a special, low-stress dinner at home and count down together to the 12-week milestone.",
+        "Pick out a photo frame for the 12-week ultrasound picture so it is ready for her nightstand after the scan.",
         "Surprise her with a comfortable pair of cushioned house slippers to keep her feet supported.",
         "Prepare a fresh fruit salad with berries and citrus slices for a vitamin-rich afternoon boost.",
         "Give her a gentle lower-back rub using unscented cocoa butter to soothe stretching lumbar muscles.",
@@ -161,7 +171,7 @@ export function generate280DayDatabase() {
     } else if (week <= 16) {
       // Early T2: Energy Burst & Round Ligament Stretch
       const p1List = [
-        `Welcome to Trimester 2! Baby is the size of ${sizeWithArticle}. Mom's energy burst returns as first-trimester fatigue fades.`,
+        `${week === 13 ? 'Welcome to Trimester 2! ' : ''}Baby is the size of ${sizeWithArticle}. Mom's energy burst returns as first-trimester fatigue fades.`,
         "Baby's facial muscles flex into mini squints and grimaces. Mom's uterus rises out of the pelvic cavity, relieving bladder pressure temporarily.",
         "Scalp hair patterns form and eyes become sensitive to light. Mom may feel sharp, quick pulls in her lower abdomen (round ligament pain).",
         "Baby's heart pumps over 25 quarts of blood per day. Mom's appetite increases significantly as fetal growth accelerates.",
@@ -198,13 +208,19 @@ export function generate280DayDatabase() {
         "Neural myelination accelerates in baby's brain. Mom's center of gravity shifts forward, altering her pelvic alignment.",
         "Baby develops distinct sleep and wake cycles. Mom might experience nasal congestion or mild nosebleeds due to increased mucous membrane blood flow.",
         "Sensory nerve endings for touch, taste, and hearing are operational. Mom's abdominal wall stretches to accommodate the rising bump.",
-        "Week 20 Anatomy Scan milestone! Baby's organs, spine, four heart chambers, and brain structures are fully evaluated.",
+        week === 20
+          ? "Week 20 Anatomy Scan milestone! Baby's organs, spine, four heart chambers, and brain structures are fully evaluated."
+          : "The anatomy scan around week 20 is coming up. It checks baby's organs, spine, four heart chambers, and brain structures.",
         "Baby can hear your voice clearly now through the abdominal wall! Deep male vocal tones travel exceptionally well in fluid.",
-        "Halfway Point! 20 weeks down, 20 weeks to go. Baby weighs around 300g and stretches out regularly."
+        week === 20
+          ? "Halfway Point! 20 weeks down, 20 weeks to go. Baby weighs around 300g and stretches out regularly."
+          : "Baby stretches and rolls regularly now, and the halfway point at 20 weeks is getting close."
       ];
       const p2List = [
         "Talk or read out loud near mom's belly for 5 minutes every evening so baby grows familiar with your voice tone.",
-        "Attend the 20-week anatomy scan ultrasound in person, ask questions, and celebrate seeing baby's progress.",
+        week === 20
+          ? "Attend the 20-week anatomy scan ultrasound in person, ask questions, and celebrate seeing baby's progress."
+          : "Check that the 20-week anatomy scan is booked, and block out the time so you can attend in person.",
         "Help set up a supportive sleep environment using a U-shaped or C-shaped pregnancy body pillow.",
         "Review baby registry items and finalize core necessities (diaper pail, swaddles, health kit).",
         "Keep a cool-mist humidifier running in the bedroom to ease mom's pregnancy-related nasal congestion.",
@@ -212,9 +228,11 @@ export function generate280DayDatabase() {
         "Research infant CPR and childbirth preparation classes to enroll in over the next month."
       ];
       const p3List = [
-        "Frame the 20-week ultrasound photo and place it prominently on your living room mantle or nightstand.",
+        "Pick a spot together on the mantle or nightstand for the 20-week ultrasound photo.",
         "Prepare a warm, relaxing foot bath with Epsom salts and essential oils after she has been standing.",
-        "Treat her to a fun mocktail drink date or her favorite dessert to celebrate hitting the halfway mark!",
+        week === 20
+          ? "Treat her to a fun mocktail drink date or her favorite dessert to celebrate hitting the halfway mark!"
+          : "Treat her to a fun mocktail drink date or her favorite dessert to celebrate how far you've both come!",
         "Gently massage her belly with moisturizing body butter while talking to baby together.",
         "Surprise her with a plush pregnancy body pillow if she doesn't have one yet for better sleep.",
         "Handle all dinner cooking and kitchen tidying so she can relax on the sofa early.",
@@ -231,7 +249,9 @@ export function generate280DayDatabase() {
         "Inner ear balance structures mature, letting baby feel orientation. Mom's leg muscles carry extra weight, triggering night calf cramps.",
         "Footprints and palm creases are fully formed. Mom's skin might itch as abdominal tissues stretch to make room.",
         "Capillaries form in baby's lungs. Mom may take a Glucose Tolerance Test around this stage to screen for gestational diabetes.",
-        "Baby reaches the medical Milestone of Viability at 24 weeks! Real lung air sacs (alveoli) begin developing.",
+        week === 24
+          ? "Baby reaches the medical Milestone of Viability at 24 weeks! Real lung air sacs (alveoli) begin developing."
+          : "Baby's lungs are branching and preparing to form air sacs. The medical milestone of viability comes at around 24 weeks.",
         "Baby responds to bright light cast on mom's belly by turning away or blinking. Mom's lower back curve increases.",
         "Pancreas begins producing insulin. Mom might notice mild hand or ankle puffiness by the end of warm days."
       ];
@@ -260,7 +280,7 @@ export function generate280DayDatabase() {
     } else if (week <= 28) {
       // Early T3 Transition & Rapid Brain Growth
       const p1List = [
-        `Welcome to Trimester 3! Baby is the size of ${sizeWithArticle} (~1kg). Brain tissue booms with neural activity and REM sleep dreaming.`,
+        `${week === 28 ? 'Welcome to Trimester 3! ' : ''}Baby is the size of ${sizeWithArticle} (~${weight}). Brain tissue booms with neural activity and REM sleep dreaming.`,
         "Baby's eyes open and close naturally. Mom's breathing becomes shallower as the rising uterus presses up against her diaphragm.",
         "Subcutaneous fat deposits smooth out baby's skin wrinkles. Mom may feel Braxton Hicks practice contractions (painless belly tightening).",
         "Bones are fully developed, though pliable. Calcium demands peak, which can cause mom to experience back tightness.",
@@ -293,7 +313,7 @@ export function generate280DayDatabase() {
     } else if (week <= 32) {
       // Mid T3: Space Constraints & Nesting Surge
       const p1List = [
-        `Baby is the size of ${sizeWithArticle} (~1.7kg). Space inside the womb is tight; kicks turn into strong rolls and elbow stretches.`,
+        `Baby is the size of ${sizeWithArticle} (~${weight}). Space inside the womb is tight; kicks turn into strong rolls and elbow stretches.`,
         "Toenails are fully grown. Mom's stomach capacity is reduced by uterine crowding, making large meals uncomfortable.",
         "Baby practices breathing movements by inhaling amniotic fluid. Mom's pelvic joints soften due to relaxin hormone expansion.",
         "All five senses are functional. Mom may experience lower back pressure and increased urinary urgency.",
@@ -326,11 +346,13 @@ export function generate280DayDatabase() {
     } else if (week <= 36) {
       // Late T3: Car Seat & Hospital Prep
       const p1List = [
-        `Baby is the size of ${sizeWithArticle} (~2.6kg)! Head-down positioning (lightening) may occur, easing mom's breathing but increasing pelvic pressure.`,
+        `Baby is the size of ${sizeWithArticle} (~${weight})! Head-down positioning (lightening) may occur, easing mom's breathing but increasing pelvic pressure.`,
         "Central nervous system is mature. Mom's cervical tissue begins early softening (effacement) in preparation for labor.",
         "Kidneys are fully developed and liver can process waste. Mom may experience more frequent Braxton Hicks surges.",
         "Fat layers round out baby's cheeks and shoulders. Mom's pelvic tightness increases as baby settles into the birth canal.",
-        "99% of babies born at 36 weeks thrive completely. Mom's sleep becomes light and easily interrupted.",
+        week === 36
+          ? "99% of babies born at 36 weeks thrive completely. Mom's sleep becomes light and easily interrupted."
+          : "Every extra week helps baby's lungs and brain mature. Mom's sleep becomes light and easily interrupted.",
         "Skin lanugo hair shed dissolves into amniotic fluid. Mom's walk may turn into a characteristic late-pregnancy waddle.",
         "Baby's head engages in mom's pelvis. Hospital bag prep and car seat installation become top priority!"
       ];
@@ -359,13 +381,17 @@ export function generate280DayDatabase() {
     } else {
       // Weeks 37-40+: Full Term & Delivery Countdown
       const p1List = [
-        `Full Term Milestone! Baby is the size of ${sizeWithArticle} (~3.2-3.5kg) and could safely arrive any day now.`,
+        `${week >= 39 ? 'Full Term' : 'Early Term'} Milestone! Baby is the size of ${sizeWithArticle} (~${weight}) and could safely arrive any day now.`,
         "Baby's hand grip is remarkably strong. Mom's body produces oxytocin, preparing uterine muscles for active labor surges.",
         "Lungs are fully capable of atmospheric breathing. Mom may notice loss of the mucus plug or bloody show.",
         "Baby continues refining brain and lung tissues. Mom's pelvic pressure is intense as baby sits low in the birth canal.",
         "Braxton Hicks may transition into regular labor contractions (5 minutes apart, lasting 1 minute, for 1 hour).",
-        "Due Date Week! Only about 5% of babies arrive on their exact due date, but full readiness is essential.",
-        "The finish line is here! Baby is fully ready to take their first breath and meet mom and dad!"
+        week === 40
+          ? "Due Date Week! Only about 5% of babies arrive on their exact due date, but full readiness is essential."
+          : "Only about 5% of babies arrive on their exact due date, so it pays to be fully ready now.",
+        week === 40
+          ? "The finish line is here! Baby is fully ready to take their first breath and meet mom and dad!"
+          : "The finish line is close! Baby is putting on the last bit of weight before meeting mom and dad."
       ];
       const p2List = [
         "Keep your phone volume on high 24/7, gas tank full, and hospital bags sitting right by the front door.",
