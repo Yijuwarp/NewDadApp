@@ -8,7 +8,7 @@ import DueDateModal from './components/DueDateModal';
 import ToolkitModal from './components/ToolkitModal';
 import SearchModal from './components/SearchModal';
 import { getDailyAdvice, WEEK_INFO } from './data/pregnancyData';
-import { setCookie, getCookie } from './utils/cookieUtils';
+import { setCookie, getCookie, eraseCookie } from './utils/cookieUtils';
 import { Bookmark, Sparkles, HeartHandshake } from 'lucide-react';
 
 export default function App() {
@@ -54,22 +54,22 @@ export default function App() {
   const [selectedWeek, setSelectedWeek] = useState(stats.currentWeek);
   const [trimesterFilter, setTrimesterFilter] = useState(0);
 
-  // 2. Custom Tasks State (Persisted in browser Cookies)
+  // 2. Custom Tasks State
+  // localStorage is read first: browsers reject cookies over ~4KB, which leaves
+  // an older cookie in place. The cookie is only a fallback.
   const [customTasks, setCustomTasks] = useState(() => {
-    const cookieTasks = getCookie('dadapp_custom_tasks');
-    if (cookieTasks) return cookieTasks;
     const savedLocal = localStorage.getItem('dadapp_custom_tasks');
-    return savedLocal ? JSON.parse(savedLocal) : [
+    if (savedLocal) return JSON.parse(savedLocal);
+    return getCookie('dadapp_custom_tasks') || [
       { id: 'def_1', title: 'Take morning vitamins / medication', timeOfDay: 'Morning', createdAt: new Date().toISOString() },
       { id: 'def_2', title: 'Take evening medication X', timeOfDay: 'Night', createdAt: new Date().toISOString() }
     ];
   });
 
   const [completedCustomTasks, setCompletedCustomTasks] = useState(() => {
-    const cookieCompleted = getCookie('dadapp_custom_completed');
-    if (cookieCompleted) return cookieCompleted;
     const savedLocal = localStorage.getItem('dadapp_custom_completed');
-    return savedLocal ? JSON.parse(savedLocal) : {};
+    if (savedLocal) return JSON.parse(savedLocal);
+    return getCookie('dadapp_custom_completed') || {};
   });
 
   // Built-in daily task completion & bookmarks (local state)
@@ -108,9 +108,11 @@ export default function App() {
     localStorage.setItem('dadapp_custom_tasks', JSON.stringify(customTasks));
   }, [customTasks]);
 
+  // Completions grow daily and would outgrow a cookie, so they live in
+  // localStorage only. Older versions also wrote a cookie; remove it.
   useEffect(() => {
-    setCookie('dadapp_custom_completed', completedCustomTasks, 365);
     localStorage.setItem('dadapp_custom_completed', JSON.stringify(completedCustomTasks));
+    eraseCookie('dadapp_custom_completed');
   }, [completedCustomTasks]);
 
   // Sync Built-in tasks & bookmarks
